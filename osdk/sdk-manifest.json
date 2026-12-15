@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-auth-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiAuth",
+  "ontologySha256": "077b4654485dcdf7571e03bb107dc2f4f279826728c70182d82df2d2211f2e77",
+  "ontologyMetadataSha256": "3f1f42a87ebd6dcb219de3f7675c78ddd6aa45f45f90d3cdde58bc28428a63b6",
+  "sdkTreeSha256": "283ad6c7df9c108aa960d51546ece71ee17f50c89911733d31b18c4a0041c9dc",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "59189549328e79dd98cf5321aef6cb1d747dfffd59a820aac91d0a4bd41a07fc"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "2cccfe2b9ad57e9a7591bdee0688d09dda64663b8d989d1a0c1686b43abcbdfe"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "47cad7127ee7f589bf72196f7732f7793bc772aaa8cda0501009b53a64564387"
+    },
+    {
+      "path": "sdk/ontology/actions/exchangeAuthCodePkce.ts",
+      "sha256": "78ef0b84c394715aa20f4db5df30382a90adda309e8f6f0bbb6c0335f74a18ad"
+    },
+    {
+      "path": "sdk/ontology/actions/initiateRecoveryRequest.ts",
+      "sha256": "c6bab7e7fd7e1ebeeb4a86bb78195372e2b8345f4dbc92129e985426c93938d4"
+    },
+    {
+      "path": "sdk/ontology/actions/issueBrowserSession.ts",
+      "sha256": "2993afe68992a4d572896d8aca57b14a5b132eaadf18acde506b8d2951fabe81"
+    },
+    {
+      "path": "sdk/ontology/actions/revokeBrowserSession.ts",
+      "sha256": "a7f1a0ebd468f706fcd32b647e955de40dcb59c1119b0414ff194ca24c034506"
+    },
+    {
+      "path": "sdk/ontology/actions/validateReturnToTarget.ts",
+      "sha256": "432798dcd85eadeea192447e10f02343e52e4f06973bedf53d4d53a83b6e6a52"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyPasskeyAssertion.ts",
+      "sha256": "ddac214218f8ae85d66fc28e68e9a978498e5b82321a281212633ecbec234b11"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "c7929292f714bd5a0e674bb88690f156c5429fd4dde66b33887929b89f639f73"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "86fc24497d4e7bfe50a57e6a148021bdec8f575f0616c36f66aadbe2702c62ef"
+    },
+    {
+      "path": "sdk/ontology/objects/BrowserSession.ts",
+      "sha256": "09ecce0aef2f6f4b60d10a6416b64f9caece6893af368a110eb48eaf14d9ec85"
+    },
+    {
+      "path": "sdk/ontology/objects/NativeAppToken.ts",
+      "sha256": "572ab65999c1032b4d3aa3ac0f2fdd0123f01053dba149dc721a5342d9efb4ee"
+    },
+    {
+      "path": "sdk/ontology/objects/PasskeyCredential.ts",
+      "sha256": "faad5db80335436d107920b2eaf140d54c1ef1d00bdc85f6d026821595e5b5b2"
+    },
+    {
+      "path": "sdk/ontology/objects/RecoveryRequest.ts",
+      "sha256": "55ec5438846eef71b4c9ee00c75c88ffb867c924f4f34bcaab0283f464a8e662"
+    },
+    {
+      "path": "sdk/ontology/objects/ReturnToTarget.ts",
+      "sha256": "443791b3be98e61a71173c9d3d1f12c744770434c27307b6b80abbb3a7b718ae"
+    },
+    {
+      "path": "sdk/ontology/objects/SignInChallenge.ts",
+      "sha256": "883248636e4f91773d5a477122c70303131cb3771565ae12c53ced46afb8ce1c"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
