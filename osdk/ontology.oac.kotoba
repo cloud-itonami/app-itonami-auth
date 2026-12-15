@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-auth
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiauth.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-auth")
+  (:iri-base "https://itonami.cloud/ns/itonami-auth#")
+
+  (class :itonami-auth/PasskeyCredential
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-auth/DomainGovernedArtifact])
+    (:primary-key :itonami-auth/credentialId)
+    (:required [:itonami-auth/credentialId :itonami-auth/rawId :itonami-auth/keyType :itonami-auth/enrolledAt :itonami-auth/lastUsedAt :itonami-auth/cloneDetected :itonami-auth/active :itonami-auth/sessionId :itonami-auth/requestId])
+    (:invariant "A challenge must be consumed exactly once; replayed assertions are rejected.")
+    (:meaning "Encapsulates the WebAuthn assertion verification ceremony using kotoba-lang/webauthn crypto primitives."))
+
+  (class :itonami-auth/BrowserSession
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-auth/DomainGovernedArtifact])
+    (:primary-key :itonami-auth/sessionId)
+    (:required [:itonami-auth/sessionId :itonami-auth/issuedAt :itonami-auth/expiresAt :itonami-auth/revoked :itonami-auth/ipAddress :itonami-auth/userAgent :itonami-auth/challengeId])
+    (:invariant "Sessions are opaque tokens with no embedded identity claims; all state lives server-side.")
+    (:meaning "Defines the opaque session lifecycle per kotoba-lang/authentication — issue, introspect, revoke."))
+
+  (class :itonami-auth/SignInChallenge
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-auth/DomainGovernedArtifact])
+    (:primary-key :itonami-auth/challengeId)
+    (:required [:itonami-auth/challengeId :itonami-auth/expiresAt :itonami-auth/consumed :itonami-auth/rpIdHash :itonami-auth/challengeBytes :itonami-auth/tokenId])
+    (:invariant "Authorization codes are single-use with a one-minute TTL; code_verifier must match the stored hash.")
+    (:meaning "Models the Authorization Code + PKCE flow for native-app token issuance."))
+
+  (class :itonami-auth/NativeAppToken
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-auth/DomainGovernedArtifact])
+    (:primary-key :itonami-auth/tokenId)
+    (:required [:itonami-auth/tokenId :itonami-auth/issuedAt :itonami-auth/expiresAt :itonami-auth/resourceUri :itonami-auth/revoked :itonami-auth/audience])
+    (:invariant "Baseline reads must use read-your-writes semantics; eventually-consistent KV is explicitly rejected.")
+    (:meaning "Maintains a per-credential clone-detection baseline in the Durable Object for passkey replay detection."))
+
+  (class :itonami-auth/RecoveryRequest
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-auth/DomainGovernedArtifact])
+    (:primary-key :itonami-auth/requestId)
+    (:required [:itonami-auth/requestId :itonami-auth/requestedAt :itonami-auth/eligibleAt :itonami-auth/status :itonami-auth/identityRef])
+    (:invariant "Recovery requests cannot be fulfilled before eligibleAt; no bypass mechanism exists.")
+    (:meaning "Implements the ADR-0001 delayed recovery policy where passkey recovery is deferred until a cooling-off period."))
+
+  (class :itonami-auth/ReturnToTarget
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-auth/DomainGovernedArtifact])
+    (:primary-key :itonami-auth/targetId)
+    (:required [:itonami-auth/targetId :itonami-auth/url :itonami-auth/expiresAt :itonami-auth/used :itonami-auth/sessionId])
+    (:invariant "Return-to URLs must pass origin validation and expire after a single use.")
+    (:meaning "Represents a validated return-to redirect target stored as a Kotoba S-form block."))
+
+  (relation :itonami-auth/passkeyBelongsToSession
+    (:from :itonami-auth/BrowserSession)
+    (:to :itonami-auth/PasskeyCredential)
+    (:foreign-key :itonami-auth/sessionId))
+
+  (relation :itonami-auth/challengeIssuedSession
+    (:from :itonami-auth/SignInChallenge)
+    (:to :itonami-auth/BrowserSession)
+    (:foreign-key :itonami-auth/challengeId))
+
+  (relation :itonami-auth/tokenExchangeChallenge
+    (:from :itonami-auth/NativeAppToken)
+    (:to :itonami-auth/SignInChallenge)
+    (:foreign-key :itonami-auth/tokenId))
+
+  (relation :itonami-auth/recoveryIdentityRef
+    (:from :itonami-auth/RecoveryRequest)
+    (:to :itonami-auth/PasskeyCredential)
+    (:foreign-key :itonami-auth/requestId))
+
+  (relation :itonami-auth/sessionReturnToTarget
+    (:from :itonami-auth/BrowserSession)
+    (:to :itonami-auth/ReturnToTarget)
+    (:foreign-key :itonami-auth/sessionId))
+
+  (action :itonami-auth/verify-passkey-assertion
+    (:target :itonami-auth/PasskeyCredential)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Verifies a WebAuthn assertion against the stored credential, updating lastUsedAt and clone-detection baseline."))
+
+  (action :itonami-auth/issue-browser-session
+    (:target :itonami-auth/BrowserSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Issues a new opaque browser session after successful passkey verification, recording IP and user-agent."))
+
+  (action :itonami-auth/revoke-browser-session
+    (:target :itonami-auth/BrowserSession)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Revokes an active browser session, marking it as revoked and preventing further use."))
+
+  (action :itonami-auth/exchange-auth-code-pkce
+    (:target :itonami-auth/NativeAppToken)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Exchanges a one-minute Authorization Code with PKCE verifier for a five-minute native-app token bound to an RFC 8707 resource."))
+
+  (action :itonami-auth/initiate-recovery-request
+    (:target :itonami-auth/RecoveryRequest)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a delayed recovery request per ADR-0001, setting eligibleAt after the cooling-off period."))
+
+  (action :itonami-auth/validate-return-to-target
+    (:target :itonami-auth/ReturnToTarget)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Validates and stores a return-to URL target as a Kotoba S-form block for post-authentication redirect."))
+
+)
