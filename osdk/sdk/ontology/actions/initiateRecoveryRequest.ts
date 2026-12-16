@@ -11,6 +11,24 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace initiateRecoveryRequest {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    approved: {
+      displayName: 'Approved';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    cooldownUntil: {
+      displayName: 'CooldownUntil';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,11 +41,11 @@ export namespace initiateRecoveryRequest {
       nullable: false;
       type: 'boolean';
     };
-    eligibleAt: {
-      displayName: 'EligibleAt';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -41,8 +59,14 @@ export namespace initiateRecoveryRequest {
       nullable: false;
       type: 'string';
     };
-    identityRef: {
-      displayName: 'IdentityRef';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -52,12 +76,6 @@ export namespace initiateRecoveryRequest {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
-    };
-    requestId: {
-      displayName: 'RequestId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
     };
     status: {
       displayName: 'Status';
@@ -80,24 +98,30 @@ export namespace initiateRecoveryRequest {
   };
 
   /**
-   * Creates a delayed recovery request per ADR-0001, setting eligibleAt after the cooling-off period.
+   * Creates a delayed recovery request for a user who cannot authenticate via passkey, enforcing the ADR-0001 cooldown window.
    */
   export interface Params {
+    readonly approved?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly cooldownUntil: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly eligibleAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly identityRef?: ActionParam.PrimitiveType<'string'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly requestedAt: ActionParam.PrimitiveType<'timestamp'>;
-
-    readonly requestId: ActionParam.PrimitiveType<'string'>;
 
     readonly status: ActionParam.PrimitiveType<'string'>;
 
@@ -109,7 +133,7 @@ export namespace initiateRecoveryRequest {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Creates a delayed recovery request per ADR-0001, setting eligibleAt after the cooling-off period.
+     * Creates a delayed recovery request for a user who cannot authenticate via passkey, enforcing the ADR-0001 cooldown window.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: initiateRecoveryRequest.Params,
@@ -124,20 +148,23 @@ export namespace initiateRecoveryRequest {
 }
 
 /**
- * Creates a delayed recovery request per ADR-0001, setting eligibleAt after the cooling-off period.
+ * Creates a delayed recovery request for a user who cannot authenticate via passkey, enforcing the ADR-0001 cooldown window.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"boolean">} [approved]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"timestamp">} cooldownUntil
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} eligibleAt
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [identityRef]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} requestedAt
- * @param {ActionParam.PrimitiveType<"string">} requestId
  * @param {ActionParam.PrimitiveType<"string">} status
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
@@ -145,7 +172,7 @@ export namespace initiateRecoveryRequest {
 export interface initiateRecoveryRequest extends ActionDefinition<initiateRecoveryRequest.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'initiateRecoveryRequest';
-    description: 'Creates a delayed recovery request per ADR-0001, setting eligibleAt after the cooling-off period.';
+    description: 'Creates a delayed recovery request for a user who cannot authenticate via passkey, enforcing the ADR-0001 cooldown window.';
     displayName: 'Initiate Recovery Request';
     modifiedEntities: {
       RecoveryRequest: {

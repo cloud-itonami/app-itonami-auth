@@ -3,7 +3,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { PasskeyCredential } from './PasskeyCredential.js';
 import type { SignInChallenge } from './SignInChallenge.js';
+import type { NativeAppToken } from './NativeAppToken.js';
 import type { ReturnToTarget } from './ReturnToTarget.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,33 +22,38 @@ import type {
 
 export namespace BrowserSession {
   export type PropertyKeys =
-    | 'challengeId'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'expiresAt'
+    | 'fingerprintHash'
     | 'governanceStatus'
-    | 'ipAddress'
     | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'revoked'
-    | 'sessionId'
+    | 'sessionToken'
     | 'updatedAt'
-    | 'userAgent'
     | 'validationDigest';
 
   export interface Links {
-    readonly challengeRecord: $SingleLinkAccessor<SignInChallenge>;
-    readonly sessionCredentials: PasskeyCredential.ObjectSet;
-    readonly sessionTargets: ReturnToTarget.ObjectSet;
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
+    readonly challenge: $SingleLinkAccessor<SignInChallenge>;
+    readonly credentials: PasskeyCredential.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
+    readonly targets: ReturnToTarget.ObjectSet;
+    readonly token: $SingleLinkAccessor<NativeAppToken>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChallengeId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly challengeId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +69,12 @@ export namespace BrowserSession {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,15 +87,15 @@ export namespace BrowserSession {
     /**
      *   property status: active
      *
-     *   display name: 'GovernanceStatus'
+     *   display name: 'FingerprintHash'
      */
-    readonly governanceStatus: $PropType['string'] | undefined;
+    readonly fingerprintHash: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IpAddress'
+     *   display name: 'GovernanceStatus'
      */
-    readonly ipAddress: $PropType['string'] | undefined;
+    readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -91,27 +105,33 @@ export namespace BrowserSession {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'Revoked'
      */
     readonly revoked: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'SessionToken'
      */
-    readonly sessionId: $PropType['string'];
+    readonly sessionToken: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'UpdatedAt'
      */
     readonly updatedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'UserAgent'
-     */
-    readonly userAgent: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,16 +159,16 @@ export interface BrowserSession extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'BrowserSession';
-  primaryKeyApiName: 'sessionId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: BrowserSession.ObjectSet;
     props: BrowserSession.Props;
     linksType: BrowserSession.Links;
     strictProps: BrowserSession.StrictProps;
-    requiredProps: 'sessionId';
+    requiredProps: 'entityId';
     apiName: 'BrowserSession';
-    description: 'An opaque browser session issued after successful passkey verification, revocable at any time.';
+    description: 'An opaque session issued after successful passkey verification, bound to a browser fingerprint and subject to revocation.';
     displayName: 'Browser Session';
     icon: {
       type: 'blueprint';
@@ -157,26 +177,29 @@ export interface BrowserSession extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      challengeRecord: $ObjectMetadata.Link<SignInChallenge, false>;
-      sessionCredentials: $ObjectMetadata.Link<PasskeyCredential, true>;
-      sessionTargets: $ObjectMetadata.Link<ReturnToTarget, true>;
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
+      challenge: $ObjectMetadata.Link<SignInChallenge, false>;
+      credentials: $ObjectMetadata.Link<PasskeyCredential, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
+      targets: $ObjectMetadata.Link<ReturnToTarget, true>;
+      token: $ObjectMetadata.Link<NativeAppToken, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'sessionId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChallengeId'
+       *   display name: 'CanonicalTargetId'
        */
-      challengeId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -192,6 +215,12 @@ export interface BrowserSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -204,15 +233,15 @@ export interface BrowserSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'GovernanceStatus'
+       *   display name: 'FingerprintHash'
        */
-      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      fingerprintHash: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IpAddress'
+       *   display name: 'GovernanceStatus'
        */
-      ipAddress: $PropertyDef<'string', 'nullable', 'single'>;
+      governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -222,15 +251,27 @@ export interface BrowserSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'Revoked'
        */
       revoked: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'SessionToken'
        */
-      sessionId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      sessionToken: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -240,19 +281,13 @@ export interface BrowserSession extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'UserAgent'
-       */
-      userAgent: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
     rid: 'ri.BrowserSession';
     status: 'ACTIVE';
-    titleProperty: 'sessionId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -262,7 +297,7 @@ export const BrowserSession = {
   type: 'object',
   apiName: 'BrowserSession',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'sessionId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.BrowserSession',

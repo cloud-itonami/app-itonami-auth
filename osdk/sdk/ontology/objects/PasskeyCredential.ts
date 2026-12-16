@@ -19,24 +19,24 @@ import type {
 export namespace PasskeyCredential {
   export type PropertyKeys =
     | 'active'
-    | 'cloneDetected'
+    | 'canonicalTargetId'
+    | 'counter'
     | 'createdAt'
     | 'credentialId'
     | 'egressPermitted'
-    | 'enrolledAt'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'keyType'
-    | 'lastUsedAt'
-    | 'rawId'
-    | 'requestId'
-    | 'sessionId'
+    | 'ontologyVerificationState'
+    | 'publicKeyBase64'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly recoveryRecord: $SingleLinkAccessor<RecoveryRequest>;
-    readonly sessionRecord: $SingleLinkAccessor<BrowserSession>;
+    readonly recoveryRequest: $SingleLinkAccessor<RecoveryRequest>;
+    readonly session: $SingleLinkAccessor<BrowserSession>;
   }
 
   export interface Props {
@@ -49,9 +49,15 @@ export namespace PasskeyCredential {
     /**
      *   property status: active
      *
-     *   display name: 'CloneDetected'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly cloneDetected: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Counter'
+     */
+    readonly counter: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -63,7 +69,7 @@ export namespace PasskeyCredential {
      *
      *   display name: 'CredentialId'
      */
-    readonly credentialId: $PropType['string'];
+    readonly credentialId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,9 +79,9 @@ export namespace PasskeyCredential {
     /**
      *   property status: active
      *
-     *   display name: 'EnrolledAt'
+     *   display name: 'EntityId'
      */
-    readonly enrolledAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -91,33 +97,27 @@ export namespace PasskeyCredential {
     /**
      *   property status: active
      *
-     *   display name: 'KeyType'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly keyType: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastUsedAt'
+     *   display name: 'PublicKeyBase64'
      */
-    readonly lastUsedAt: $PropType['timestamp'] | undefined;
+    readonly publicKeyBase64: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RawId'
+     *   display name: 'RegisteredAt'
      */
-    readonly rawId: $PropType['string'] | undefined;
+    readonly registeredAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequestId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requestId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SessionId'
-     */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -151,16 +151,16 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'PasskeyCredential';
-  primaryKeyApiName: 'credentialId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: PasskeyCredential.ObjectSet;
     props: PasskeyCredential.Props;
     linksType: PasskeyCredential.Links;
     strictProps: PasskeyCredential.StrictProps;
-    requiredProps: 'credentialId';
+    requiredProps: 'entityId';
     apiName: 'PasskeyCredential';
-    description: 'A registered WebAuthn passkey credential bound to an itonami identity, stored in the Durable Object store.';
+    description: 'A WebAuthn passkey credential registered by a user, used for passwordless authentication.';
     displayName: 'Passkey Credential';
     icon: {
       type: 'blueprint';
@@ -169,17 +169,17 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      recoveryRecord: $ObjectMetadata.Link<RecoveryRequest, false>;
-      sessionRecord: $ObjectMetadata.Link<BrowserSession, false>;
+      recoveryRequest: $ObjectMetadata.Link<RecoveryRequest, false>;
+      session: $ObjectMetadata.Link<BrowserSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'credentialId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
@@ -191,9 +191,15 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CloneDetected'
+       *   display name: 'CanonicalTargetId'
        */
-      cloneDetected: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Counter'
+       */
+      counter: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,7 +211,7 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
        *
        *   display name: 'CredentialId'
        */
-      credentialId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      credentialId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -215,9 +221,9 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnrolledAt'
+       *   display name: 'EntityId'
        */
-      enrolledAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,33 +239,27 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'KeyType'
+       *   display name: 'OntologyVerificationState'
        */
-      keyType: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastUsedAt'
+       *   display name: 'PublicKeyBase64'
        */
-      lastUsedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      publicKeyBase64: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RawId'
+       *   display name: 'RegisteredAt'
        */
-      rawId: $PropertyDef<'string', 'nullable', 'single'>;
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequestId'
+       *   display name: 'RepositoryAnchorId'
        */
-      requestId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SessionId'
-       */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -275,7 +275,7 @@ export interface PasskeyCredential extends $ObjectTypeDefinition {
     };
     rid: 'ri.PasskeyCredential';
     status: 'ACTIVE';
-    titleProperty: 'credentialId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -285,7 +285,7 @@ export const PasskeyCredential = {
   type: 'object',
   apiName: 'PasskeyCredential',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'credentialId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.PasskeyCredential',

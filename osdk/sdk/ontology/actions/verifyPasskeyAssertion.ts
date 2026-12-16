@@ -17,11 +17,17 @@ export namespace verifyPasskeyAssertion {
       nullable: true;
       type: 'boolean';
     };
-    cloneDetected: {
-      displayName: 'CloneDetected';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    counter: {
+      displayName: 'Counter';
+      multiplicity: false;
+      nullable: true;
+      type: 'integer';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -41,11 +47,11 @@ export namespace verifyPasskeyAssertion {
       nullable: false;
       type: 'boolean';
     };
-    enrolledAt: {
-      displayName: 'EnrolledAt';
+    entityId: {
+      displayName: 'EntityId';
       multiplicity: false;
       nullable: false;
-      type: 'timestamp';
+      type: 'string';
     };
     executionMode: {
       displayName: 'ExecutionMode';
@@ -59,32 +65,26 @@ export namespace verifyPasskeyAssertion {
       nullable: false;
       type: 'string';
     };
-    keyType: {
-      displayName: 'KeyType';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    publicKeyBase64: {
+      displayName: 'PublicKeyBase64';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    lastUsedAt: {
-      displayName: 'LastUsedAt';
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
-      nullable: true;
+      nullable: false;
       type: 'timestamp';
     };
-    rawId: {
-      displayName: 'RawId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    requestId: {
-      displayName: 'RequestId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
-    sessionId: {
-      displayName: 'SessionId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -104,12 +104,14 @@ export namespace verifyPasskeyAssertion {
   };
 
   /**
-   * Verifies a WebAuthn assertion against the stored credential, updating lastUsedAt and clone-detection baseline.
+   * Verifies a WebAuthn assertion against the stored public key and sign counter, updating the counter and marking the credential active.
    */
   export interface Params {
     readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly cloneDetected?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly counter?: ActionParam.PrimitiveType<'integer'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -117,21 +119,19 @@ export namespace verifyPasskeyAssertion {
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly enrolledAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly keyType: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly lastUsedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly publicKeyBase64: ActionParam.PrimitiveType<'string'>;
 
-    readonly rawId: ActionParam.PrimitiveType<'string'>;
+    readonly registeredAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly requestId?: ActionParam.PrimitiveType<'string'> | null;
-
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -141,7 +141,7 @@ export namespace verifyPasskeyAssertion {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Verifies a WebAuthn assertion against the stored credential, updating lastUsedAt and clone-detection baseline.
+     * Verifies a WebAuthn assertion against the stored public key and sign counter, updating the counter and marking the credential active.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyPasskeyAssertion.Params,
@@ -156,32 +156,32 @@ export namespace verifyPasskeyAssertion {
 }
 
 /**
- * Verifies a WebAuthn assertion against the stored credential, updating lastUsedAt and clone-detection baseline.
+ * Verifies a WebAuthn assertion against the stored public key and sign counter, updating the counter and marking the credential active.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"boolean">} [active]
- * @param {ActionParam.PrimitiveType<"boolean">} [cloneDetected]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"integer">} [counter]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} credentialId
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"timestamp">} enrolledAt
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} keyType
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastUsedAt]
- * @param {ActionParam.PrimitiveType<"string">} rawId
- * @param {ActionParam.PrimitiveType<"string">} [requestId]
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} publicKeyBase64
+ * @param {ActionParam.PrimitiveType<"timestamp">} registeredAt
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyPasskeyAssertion extends ActionDefinition<verifyPasskeyAssertion.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyPasskeyAssertion';
-    description: 'Verifies a WebAuthn assertion against the stored credential, updating lastUsedAt and clone-detection baseline.';
+    description: 'Verifies a WebAuthn assertion against the stored public key and sign counter, updating the counter and marking the credential active.';
     displayName: 'Verify Passkey Assertion';
     modifiedEntities: {
       PasskeyCredential: {

@@ -2,7 +2,6 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { BrowserSession } from './BrowserSession.js';
-import type { NativeAppToken } from './NativeAppToken.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,37 +17,38 @@ import type {
 
 export namespace SignInChallenge {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'challengeBytes'
-    | 'challengeId'
     | 'consumed'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'expiresAt'
     | 'governanceStatus'
-    | 'rpIdHash'
-    | 'tokenId'
+    | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly challengeSessions: BrowserSession.ObjectSet;
-    readonly tokenRecord: $SingleLinkAccessor<NativeAppToken>;
+    readonly sessions: BrowserSession.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChallengeBytes'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly challengeBytes: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChallengeId'
+     *   display name: 'ChallengeBytes'
      */
-    readonly challengeId: $PropType['string'];
+    readonly challengeBytes: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -70,6 +70,12 @@ export namespace SignInChallenge {
     /**
      *   property status: active
      *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -88,15 +94,21 @@ export namespace SignInChallenge {
     /**
      *   property status: active
      *
-     *   display name: 'RpIdHash'
+     *   display name: 'IssuedAt'
      */
-    readonly rpIdHash: $PropType['string'] | undefined;
+    readonly issuedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TokenId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly tokenId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,16 +142,16 @@ export interface SignInChallenge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'SignInChallenge';
-  primaryKeyApiName: 'challengeId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: SignInChallenge.ObjectSet;
     props: SignInChallenge.Props;
     linksType: SignInChallenge.Links;
     strictProps: SignInChallenge.StrictProps;
-    requiredProps: 'challengeId';
+    requiredProps: 'entityId';
     apiName: 'SignInChallenge';
-    description: 'A single-use WebAuthn challenge for passkey sign-in, stored in the Durable Object with read-your-writes guarantees.';
+    description: 'A single-use WebAuthn challenge issued to a browser, valid for one minute, consumed exactly once.';
     displayName: 'Sign-In Challenge';
     icon: {
       type: 'blueprint';
@@ -148,31 +160,30 @@ export interface SignInChallenge extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      challengeSessions: $ObjectMetadata.Link<BrowserSession, true>;
-      tokenRecord: $ObjectMetadata.Link<NativeAppToken, false>;
+      sessions: $ObjectMetadata.Link<BrowserSession, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'challengeId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ChallengeBytes'
        */
       challengeBytes: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ChallengeId'
-       */
-      challengeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -194,6 +205,12 @@ export interface SignInChallenge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -212,15 +229,21 @@ export interface SignInChallenge extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'RpIdHash'
+       *   display name: 'IssuedAt'
        */
-      rpIdHash: $PropertyDef<'string', 'nullable', 'single'>;
+      issuedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TokenId'
+       *   display name: 'OntologyVerificationState'
        */
-      tokenId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -236,7 +259,7 @@ export interface SignInChallenge extends $ObjectTypeDefinition {
     };
     rid: 'ri.SignInChallenge';
     status: 'ACTIVE';
-    titleProperty: 'challengeId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -246,7 +269,7 @@ export const SignInChallenge = {
   type: 'object',
   apiName: 'SignInChallenge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'challengeId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.SignInChallenge',

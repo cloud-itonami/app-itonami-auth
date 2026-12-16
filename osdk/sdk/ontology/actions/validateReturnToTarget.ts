@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateReturnToTarget {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -23,17 +29,17 @@ export namespace validateReturnToTarget {
       nullable: false;
       type: 'boolean';
     };
+    entityId: {
+      displayName: 'EntityId';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    expiresAt: {
-      displayName: 'ExpiresAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     governanceStatus: {
       displayName: 'GovernanceStatus';
@@ -41,14 +47,26 @@ export namespace validateReturnToTarget {
       nullable: false;
       type: 'string';
     };
-    sessionId: {
-      displayName: 'SessionId';
+    isValid: {
+      displayName: 'IsValid';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    targetId: {
-      displayName: 'TargetId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetUrl: {
+      displayName: 'TargetUrl';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,17 +77,11 @@ export namespace validateReturnToTarget {
       nullable: true;
       type: 'timestamp';
     };
-    url: {
-      displayName: 'Url';
+    validatedAt: {
+      displayName: 'ValidatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'string';
-    };
-    used: {
-      displayName: 'Used';
-      multiplicity: false;
-      nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
     };
     validationDigest: {
       displayName: 'ValidationDigest';
@@ -80,28 +92,32 @@ export namespace validateReturnToTarget {
   };
 
   /**
-   * Validates and stores a return-to URL target as a Kotoba S-form block for post-authentication redirect.
+   * Validates a redirect URL against the allowlist and marks the target as valid or invalid.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly executionMode: ActionParam.PrimitiveType<'string'>;
+    readonly entityId: ActionParam.PrimitiveType<'string'>;
 
-    readonly expiresAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly sessionId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly isValid: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly targetId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetUrl: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly url: ActionParam.PrimitiveType<'string'>;
-
-    readonly used: ActionParam.PrimitiveType<'boolean'>;
+    readonly validatedAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
   }
@@ -109,7 +125,7 @@ export namespace validateReturnToTarget {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Validates and stores a return-to URL target as a Kotoba S-form block for post-authentication redirect.
+     * Validates a redirect URL against the allowlist and marks the target as valid or invalid.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateReturnToTarget.Params,
@@ -124,28 +140,30 @@ export namespace validateReturnToTarget {
 }
 
 /**
- * Validates and stores a return-to URL target as a Kotoba S-form block for post-authentication redirect.
+ * Validates a redirect URL against the allowlist and marks the target as valid or invalid.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
+ * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} expiresAt
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} [sessionId]
- * @param {ActionParam.PrimitiveType<"string">} targetId
+ * @param {ActionParam.PrimitiveType<"boolean">} isValid
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetUrl
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
- * @param {ActionParam.PrimitiveType<"string">} url
- * @param {ActionParam.PrimitiveType<"boolean">} used
+ * @param {ActionParam.PrimitiveType<"timestamp">} validatedAt
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateReturnToTarget extends ActionDefinition<validateReturnToTarget.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateReturnToTarget';
-    description: 'Validates and stores a return-to URL target as a Kotoba S-form block for post-authentication redirect.';
+    description: 'Validates a redirect URL against the allowlist and marks the target as valid or invalid.';
     displayName: 'Validate Return-To Target';
     modifiedEntities: {
       ReturnToTarget: {
