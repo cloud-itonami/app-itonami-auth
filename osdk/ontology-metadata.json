@@ -2,7 +2,7 @@
   "actionTypes": {
     "exchange-auth-code-pkce": {
       "apiName": "exchange-auth-code-pkce",
-      "description": "Exchanges a one-minute Authorization Code with PKCE verifier for a five-minute native-app token bound to an RFC 8707 resource.",
+      "description": "Exchanges a one-minute authorization code with a PKCE verifier for a five-minute resource-bound native app token.",
       "displayName": "Exchange Auth Code PKCE",
       "operations": [
         {
@@ -11,12 +11,12 @@
         }
       ],
       "parameters": {
-        "audience": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Audience",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -35,6 +35,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -71,7 +80,7 @@
           },
           "description": "",
           "displayName": "ExpiresAt",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
         "governanceStatus": {
@@ -118,6 +127,24 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "resourceUri": {
           "dataType": {
             "type": "string"
@@ -136,12 +163,12 @@
           "required": false,
           "typeClasses": []
         },
-        "tokenId": {
+        "tokenValue": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TokenId",
+          "displayName": "TokenValue",
           "required": true,
           "typeClasses": []
         },
@@ -169,7 +196,7 @@
     },
     "initiate-recovery-request": {
       "apiName": "initiate-recovery-request",
-      "description": "Creates a delayed recovery request per ADR-0001, setting eligibleAt after the cooling-off period.",
+      "description": "Creates a delayed recovery request for a user who cannot authenticate via passkey, enforcing the ADR-0001 cooldown window.",
       "displayName": "Initiate Recovery Request",
       "operations": [
         {
@@ -178,6 +205,33 @@
         }
       ],
       "parameters": {
+        "approved": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "Approved",
+          "required": false,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "cooldownUntil": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "CooldownUntil",
+          "required": true,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -196,12 +250,12 @@
           "required": true,
           "typeClasses": []
         },
-        "eligibleAt": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EligibleAt",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -267,22 +321,22 @@
             }
           }
         },
-        "identityRef": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IdentityRef",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "requestId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequestId",
-          "required": true,
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "requestedAt": {
@@ -327,7 +381,7 @@
     },
     "issue-browser-session": {
       "apiName": "issue-browser-session",
-      "description": "Issues a new opaque browser session after successful passkey verification, recording IP and user-agent.",
+      "description": "Creates a new opaque browser session bound to the verified passkey credential and browser fingerprint hash.",
       "displayName": "Issue Browser Session",
       "operations": [
         {
@@ -336,12 +390,12 @@
         }
       ],
       "parameters": {
-        "challengeId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChallengeId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -360,6 +414,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -399,6 +462,15 @@
           "required": true,
           "typeClasses": []
         },
+        "fingerprintHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FingerprintHash",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -434,15 +506,6 @@
             }
           }
         },
-        "ipAddress": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IpAddress",
-          "required": false,
-          "typeClasses": []
-        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
@@ -452,21 +515,39 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "revoked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "Revoked",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "sessionToken": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "SessionToken",
           "required": true,
           "typeClasses": []
         },
@@ -476,15 +557,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "userAgent": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UserAgent",
           "required": false,
           "typeClasses": []
         },
@@ -503,7 +575,7 @@
     },
     "revoke-browser-session": {
       "apiName": "revoke-browser-session",
-      "description": "Revokes an active browser session, marking it as revoked and preventing further use.",
+      "description": "Marks an existing browser session as revoked, invalidating the session token immediately.",
       "displayName": "Revoke Browser Session",
       "operations": [
         {
@@ -512,12 +584,12 @@
         }
       ],
       "parameters": {
-        "challengeId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ChallengeId",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -536,6 +608,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -575,6 +656,15 @@
           "required": true,
           "typeClasses": []
         },
+        "fingerprintHash": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "FingerprintHash",
+          "required": false,
+          "typeClasses": []
+        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -610,15 +700,6 @@
             }
           }
         },
-        "ipAddress": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "IpAddress",
-          "required": false,
-          "typeClasses": []
-        },
         "issuedAt": {
           "dataType": {
             "type": "timestamp"
@@ -628,21 +709,39 @@
           "required": true,
           "typeClasses": []
         },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "revoked": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
           "displayName": "Revoked",
-          "required": true,
+          "required": false,
           "typeClasses": []
         },
-        "sessionId": {
+        "sessionToken": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "SessionToken",
           "required": true,
           "typeClasses": []
         },
@@ -652,15 +751,6 @@
           },
           "description": "",
           "displayName": "UpdatedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "userAgent": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "UserAgent",
           "required": false,
           "typeClasses": []
         },
@@ -679,7 +769,7 @@
     },
     "validate-return-to-target": {
       "apiName": "validate-return-to-target",
-      "description": "Validates and stores a return-to URL target as a Kotoba S-form block for post-authentication redirect.",
+      "description": "Validates a redirect URL against the allowlist and marks the target as valid or invalid.",
       "displayName": "Validate Return-To Target",
       "operations": [
         {
@@ -688,6 +778,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -703,6 +802,15 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
+          "required": true,
+          "typeClasses": []
+        },
+        "entityId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -732,15 +840,6 @@
               }
             }
           }
-        },
-        "expiresAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "ExpiresAt",
-          "required": true,
-          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -777,21 +876,39 @@
             }
           }
         },
-        "sessionId": {
+        "isValid": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsValid",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SessionId",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "targetId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "TargetId",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetUrl": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetUrl",
           "required": true,
           "typeClasses": []
         },
@@ -804,21 +921,12 @@
           "required": false,
           "typeClasses": []
         },
-        "url": {
+        "validatedAt": {
           "dataType": {
-            "type": "string"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "Url",
-          "required": true,
-          "typeClasses": []
-        },
-        "used": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Used",
+          "displayName": "ValidatedAt",
           "required": true,
           "typeClasses": []
         },
@@ -837,7 +945,7 @@
     },
     "verify-passkey-assertion": {
       "apiName": "verify-passkey-assertion",
-      "description": "Verifies a WebAuthn assertion against the stored credential, updating lastUsedAt and clone-detection baseline.",
+      "description": "Verifies a WebAuthn assertion against the stored public key and sign counter, updating the counter and marking the credential active.",
       "displayName": "Verify Passkey Assertion",
       "operations": [
         {
@@ -855,12 +963,21 @@
           "required": false,
           "typeClasses": []
         },
-        "cloneDetected": {
+        "canonicalTargetId": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "CloneDetected",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
+        "counter": {
+          "dataType": {
+            "type": "integer"
+          },
+          "description": "",
+          "displayName": "Counter",
           "required": false,
           "typeClasses": []
         },
@@ -891,12 +1008,12 @@
           "required": true,
           "typeClasses": []
         },
-        "enrolledAt": {
+        "entityId": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "EnrolledAt",
+          "displayName": "EntityId",
           "required": true,
           "typeClasses": []
         },
@@ -962,48 +1079,39 @@
             }
           }
         },
-        "keyType": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "KeyType",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "publicKeyBase64": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "PublicKeyBase64",
           "required": true,
           "typeClasses": []
         },
-        "lastUsedAt": {
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastUsedAt",
-          "required": false,
-          "typeClasses": []
-        },
-        "rawId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "RawId",
+          "displayName": "RegisteredAt",
           "required": true,
           "typeClasses": []
         },
-        "requestId": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "RequestId",
-          "required": false,
-          "typeClasses": []
-        },
-        "sessionId": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SessionId",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -1032,117 +1140,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-auth under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BrowserSession": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1151,28 +1251,55 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessionCredentials",
+          "apiName": "credentials",
           "cardinality": "MANY",
-          "displayName": "sessionCredentials",
-          "linkTypeRid": "ri.BrowserSession.passkey-belongs-to-session.PasskeyCredential",
+          "displayName": "credentials",
+          "linkTypeRid": "ri.BrowserSession.session-belongs-to-credential.PasskeyCredential",
           "objectTypeApiName": "PasskeyCredential",
           "status": "ACTIVE"
         },
         {
-          "apiName": "challengeRecord",
+          "apiName": "challenge",
           "cardinality": "ONE",
-          "displayName": "challengeRecord",
-          "foreignKeyPropertyApiName": "challengeId",
-          "linkTypeRid": "ri.SignInChallenge.challenge-issued-session.BrowserSession",
+          "displayName": "challenge",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.SignInChallenge.challenge-issued-for-session.BrowserSession",
           "objectTypeApiName": "SignInChallenge",
           "status": "ACTIVE"
         },
         {
-          "apiName": "sessionTargets",
+          "apiName": "token",
+          "cardinality": "ONE",
+          "displayName": "token",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.NativeAppToken.token-derived-from-session.BrowserSession",
+          "objectTypeApiName": "NativeAppToken",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "targets",
           "cardinality": "MANY",
-          "displayName": "sessionTargets",
-          "linkTypeRid": "ri.BrowserSession.session-return-to-target.ReturnToTarget",
+          "displayName": "targets",
+          "linkTypeRid": "ri.BrowserSession.session-redirects-to-target.ReturnToTarget",
           "objectTypeApiName": "ReturnToTarget",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-auth-to-repository-anchor.BrowserSession",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-auth-to-canonical-parent.BrowserSession",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -1180,7 +1307,7 @@
         "aliases": [],
         "apiName": "BrowserSession",
         "datasources": [],
-        "description": "An opaque browser session issued after successful passkey verification, revocable at any time.",
+        "description": "An opaque session issued after successful passkey verification, bound to a browser fingerprint and subject to revocation.",
         "displayName": "Browser Session",
         "icon": {
           "color": "#2D72D2",
@@ -1188,14 +1315,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "sessionId",
+        "primaryKey": "entityId",
         "properties": {
-          "challengeId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChallengeId",
-            "rid": "ri.BrowserSession.challengeId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BrowserSession.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1226,6 +1353,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.BrowserSession.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1250,24 +1389,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "governanceStatus": {
+          "fingerprintHash": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GovernanceStatus",
-            "rid": "ri.BrowserSession.governanceStatus",
+            "displayName": "FingerprintHash",
+            "rid": "ri.BrowserSession.fingerprintHash",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "ipAddress": {
+          "governanceStatus": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IpAddress",
-            "rid": "ri.BrowserSession.ipAddress",
+            "displayName": "GovernanceStatus",
+            "rid": "ri.BrowserSession.governanceStatus",
             "status": {
               "type": "active"
             },
@@ -1286,6 +1425,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BrowserSession.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BrowserSession.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "revoked": {
             "dataType": {
               "type": "boolean"
@@ -1298,12 +1461,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "sessionToken": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SessionId",
-            "rid": "ri.BrowserSession.sessionId",
+            "displayName": "SessionToken",
+            "rid": "ri.BrowserSession.sessionToken",
             "status": {
               "type": "active"
             },
@@ -1316,18 +1479,6 @@
             },
             "displayName": "UpdatedAt",
             "rid": "ri.BrowserSession.updatedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "userAgent": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "UserAgent",
-            "rid": "ri.BrowserSession.userAgent",
             "status": {
               "type": "active"
             },
@@ -1349,14 +1500,14 @@
         },
         "rid": "ri.BrowserSession",
         "status": "ACTIVE",
-        "titleProperty": "sessionId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "NativeAppToken": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1365,11 +1516,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "tokenChallenges",
+          "apiName": "sessions",
           "cardinality": "MANY",
-          "displayName": "tokenChallenges",
-          "linkTypeRid": "ri.NativeAppToken.token-exchange-challenge.SignInChallenge",
-          "objectTypeApiName": "SignInChallenge",
+          "displayName": "sessions",
+          "linkTypeRid": "ri.NativeAppToken.token-derived-from-session.BrowserSession",
+          "objectTypeApiName": "BrowserSession",
           "status": "ACTIVE"
         }
       ],
@@ -1377,7 +1528,7 @@
         "aliases": [],
         "apiName": "NativeAppToken",
         "datasources": [],
-        "description": "A short-lived OAuth 2.0 token issued to a native app via Authorization Code + PKCE exchange, bound to a single RFC 8707 resource.",
+        "description": "An RFC 8707 resource-bound token issued via Authorization Code + PKCE exchange, valid for five minutes.",
         "displayName": "Native App Token",
         "icon": {
           "color": "#2D72D2",
@@ -1385,14 +1536,14 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "tokenId",
+        "primaryKey": "entityId",
         "properties": {
-          "audience": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Audience",
-            "rid": "ri.NativeAppToken.audience",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.NativeAppToken.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1417,6 +1568,18 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.NativeAppToken.egressPermitted",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.NativeAppToken.entityId",
             "status": {
               "type": "active"
             },
@@ -1471,6 +1634,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.NativeAppToken.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.NativeAppToken.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "resourceUri": {
             "dataType": {
               "type": "string"
@@ -1495,12 +1682,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenId": {
+          "tokenValue": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenId",
-            "rid": "ri.NativeAppToken.tokenId",
+            "displayName": "TokenValue",
+            "rid": "ri.NativeAppToken.tokenValue",
             "status": {
               "type": "active"
             },
@@ -1534,14 +1721,14 @@
         },
         "rid": "ri.NativeAppToken",
         "status": "ACTIVE",
-        "titleProperty": "tokenId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "PasskeyCredential": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1550,20 +1737,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessionRecord",
+          "apiName": "session",
           "cardinality": "ONE",
-          "displayName": "sessionRecord",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.BrowserSession.passkey-belongs-to-session.PasskeyCredential",
+          "displayName": "session",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BrowserSession.session-belongs-to-credential.PasskeyCredential",
           "objectTypeApiName": "BrowserSession",
           "status": "ACTIVE"
         },
         {
-          "apiName": "recoveryRecord",
+          "apiName": "recoveryRequest",
           "cardinality": "ONE",
-          "displayName": "recoveryRecord",
-          "foreignKeyPropertyApiName": "requestId",
-          "linkTypeRid": "ri.RecoveryRequest.recovery-identity-ref.PasskeyCredential",
+          "displayName": "recoveryRequest",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.RecoveryRequest.recovery-linked-to-credential.PasskeyCredential",
           "objectTypeApiName": "RecoveryRequest",
           "status": "ACTIVE"
         }
@@ -1572,7 +1759,7 @@
         "aliases": [],
         "apiName": "PasskeyCredential",
         "datasources": [],
-        "description": "A registered WebAuthn passkey credential bound to an itonami identity, stored in the Durable Object store.",
+        "description": "A WebAuthn passkey credential registered by a user, used for passwordless authentication.",
         "displayName": "Passkey Credential",
         "icon": {
           "color": "#2D72D2",
@@ -1580,7 +1767,7 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "credentialId",
+        "primaryKey": "entityId",
         "properties": {
           "active": {
             "dataType": {
@@ -1594,12 +1781,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "cloneDetected": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "CloneDetected",
-            "rid": "ri.PasskeyCredential.cloneDetected",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.PasskeyCredential.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "counter": {
+            "dataType": {
+              "type": "integer"
+            },
+            "displayName": "Counter",
+            "rid": "ri.PasskeyCredential.counter",
             "status": {
               "type": "active"
             },
@@ -1642,12 +1841,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "enrolledAt": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EnrolledAt",
-            "rid": "ri.PasskeyCredential.enrolledAt",
+            "displayName": "EntityId",
+            "rid": "ri.PasskeyCredential.entityId",
             "status": {
               "type": "active"
             },
@@ -1678,60 +1877,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "keyType": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "KeyType",
-            "rid": "ri.PasskeyCredential.keyType",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.PasskeyCredential.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastUsedAt": {
+          "publicKeyBase64": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PublicKeyBase64",
+            "rid": "ri.PasskeyCredential.publicKeyBase64",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastUsedAt",
-            "rid": "ri.PasskeyCredential.lastUsedAt",
+            "displayName": "RegisteredAt",
+            "rid": "ri.PasskeyCredential.registeredAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rawId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RawId",
-            "rid": "ri.PasskeyCredential.rawId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "requestId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "RequestId",
-            "rid": "ri.PasskeyCredential.requestId",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sessionId": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SessionId",
-            "rid": "ri.PasskeyCredential.sessionId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.PasskeyCredential.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1765,14 +1952,14 @@
         },
         "rid": "ri.PasskeyCredential",
         "status": "ACTIVE",
-        "titleProperty": "credentialId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "RecoveryRequest": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1781,10 +1968,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "recoveryCredentials",
+          "apiName": "credentials",
           "cardinality": "MANY",
-          "displayName": "recoveryCredentials",
-          "linkTypeRid": "ri.RecoveryRequest.recovery-identity-ref.PasskeyCredential",
+          "displayName": "credentials",
+          "linkTypeRid": "ri.RecoveryRequest.recovery-linked-to-credential.PasskeyCredential",
           "objectTypeApiName": "PasskeyCredential",
           "status": "ACTIVE"
         }
@@ -1793,7 +1980,7 @@
         "aliases": [],
         "apiName": "RecoveryRequest",
         "datasources": [],
-        "description": "A delayed account recovery request per ADR-0001, which defers passkey recovery until a cooling-off period elapses.",
+        "description": "A delayed-recovery request initiated when a user cannot authenticate via passkey, subject to ADR-0001 cooldown.",
         "displayName": "Recovery Request",
         "icon": {
           "color": "#2D72D2",
@@ -1801,8 +1988,44 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "requestId",
+        "primaryKey": "entityId",
         "properties": {
+          "approved": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "Approved",
+            "rid": "ri.RecoveryRequest.approved",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.RecoveryRequest.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "cooldownUntil": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "CooldownUntil",
+            "rid": "ri.RecoveryRequest.cooldownUntil",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1827,12 +2050,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "eligibleAt": {
+          "entityId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "EligibleAt",
-            "rid": "ri.RecoveryRequest.eligibleAt",
+            "displayName": "EntityId",
+            "rid": "ri.RecoveryRequest.entityId",
             "status": {
               "type": "active"
             },
@@ -1863,24 +2086,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "identityRef": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IdentityRef",
-            "rid": "ri.RecoveryRequest.identityRef",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.RecoveryRequest.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "requestId": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "RequestId",
-            "rid": "ri.RecoveryRequest.requestId",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.RecoveryRequest.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1938,14 +2161,14 @@
         },
         "rid": "ri.RecoveryRequest",
         "status": "ACTIVE",
-        "titleProperty": "requestId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "ReturnToTarget": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1954,11 +2177,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "sessionRecord",
+          "apiName": "session",
           "cardinality": "ONE",
-          "displayName": "sessionRecord",
-          "foreignKeyPropertyApiName": "sessionId",
-          "linkTypeRid": "ri.BrowserSession.session-return-to-target.ReturnToTarget",
+          "displayName": "session",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BrowserSession.session-redirects-to-target.ReturnToTarget",
           "objectTypeApiName": "BrowserSession",
           "status": "ACTIVE"
         }
@@ -1967,7 +2190,7 @@
         "aliases": [],
         "apiName": "ReturnToTarget",
         "datasources": [],
-        "description": "A validated return-to URL target for post-authentication redirect, stored as a Kotoba S-form block.",
+        "description": "A validated redirect target for post-authentication flow, used by the return-to module.",
         "displayName": "Return-To Target",
         "icon": {
           "color": "#2D72D2",
@@ -1975,8 +2198,20 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "targetId",
+        "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ReturnToTarget.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -2001,24 +2236,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "executionMode": {
+          "entityId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ExecutionMode",
-            "rid": "ri.ReturnToTarget.executionMode",
+            "displayName": "EntityId",
+            "rid": "ri.ReturnToTarget.entityId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "expiresAt": {
+          "executionMode": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "ExpiresAt",
-            "rid": "ri.ReturnToTarget.expiresAt",
+            "displayName": "ExecutionMode",
+            "rid": "ri.ReturnToTarget.executionMode",
             "status": {
               "type": "active"
             },
@@ -2037,24 +2272,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sessionId": {
+          "isValid": {
             "dataType": {
-              "type": "string"
+              "type": "boolean"
             },
-            "displayName": "SessionId",
-            "rid": "ri.ReturnToTarget.sessionId",
+            "displayName": "IsValid",
+            "rid": "ri.ReturnToTarget.isValid",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "targetId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TargetId",
-            "rid": "ri.ReturnToTarget.targetId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ReturnToTarget.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ReturnToTarget.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetUrl": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetUrl",
+            "rid": "ri.ReturnToTarget.targetUrl",
             "status": {
               "type": "active"
             },
@@ -2073,24 +2332,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "url": {
+          "validatedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "Url",
-            "rid": "ri.ReturnToTarget.url",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "used": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Used",
-            "rid": "ri.ReturnToTarget.used",
+            "displayName": "ValidatedAt",
+            "rid": "ri.ReturnToTarget.validatedAt",
             "status": {
               "type": "active"
             },
@@ -2112,14 +2359,14 @@
         },
         "rid": "ri.ReturnToTarget",
         "status": "ACTIVE",
-        "titleProperty": "targetId"
+        "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
     },
     "SignInChallenge": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -2128,20 +2375,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "challengeSessions",
+          "apiName": "sessions",
           "cardinality": "MANY",
-          "displayName": "challengeSessions",
-          "linkTypeRid": "ri.SignInChallenge.challenge-issued-session.BrowserSession",
+          "displayName": "sessions",
+          "linkTypeRid": "ri.SignInChallenge.challenge-issued-for-session.BrowserSession",
           "objectTypeApiName": "BrowserSession",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "tokenRecord",
-          "cardinality": "ONE",
-          "displayName": "tokenRecord",
-          "foreignKeyPropertyApiName": "tokenId",
-          "linkTypeRid": "ri.NativeAppToken.token-exchange-challenge.SignInChallenge",
-          "objectTypeApiName": "NativeAppToken",
           "status": "ACTIVE"
         }
       ],
@@ -2149,7 +2387,7 @@
         "aliases": [],
         "apiName": "SignInChallenge",
         "datasources": [],
-        "description": "A single-use WebAuthn challenge for passkey sign-in, stored in the Durable Object with read-your-writes guarantees.",
+        "description": "A single-use WebAuthn challenge issued to a browser, valid for one minute, consumed exactly once.",
         "displayName": "Sign-In Challenge",
         "icon": {
           "color": "#2D72D2",
@@ -2157,26 +2395,26 @@
           "type": "blueprint"
         },
         "pluralDisplayName": "",
-        "primaryKey": "challengeId",
+        "primaryKey": "entityId",
         "properties": {
-          "challengeBytes": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChallengeBytes",
-            "rid": "ri.SignInChallenge.challengeBytes",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.SignInChallenge.canonicalTargetId",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "challengeId": {
+          "challengeBytes": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ChallengeId",
-            "rid": "ri.SignInChallenge.challengeId",
+            "displayName": "ChallengeBytes",
+            "rid": "ri.SignInChallenge.challengeBytes",
             "status": {
               "type": "active"
             },
@@ -2219,6 +2457,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entityId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "EntityId",
+            "rid": "ri.SignInChallenge.entityId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -2255,24 +2505,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "rpIdHash": {
+          "issuedAt": {
             "dataType": {
-              "type": "string"
+              "type": "timestamp"
             },
-            "displayName": "RpIdHash",
-            "rid": "ri.SignInChallenge.rpIdHash",
+            "displayName": "IssuedAt",
+            "rid": "ri.SignInChallenge.issuedAt",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "tokenId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "TokenId",
-            "rid": "ri.SignInChallenge.tokenId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.SignInChallenge.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.SignInChallenge.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2306,57 +2568,179 @@
         },
         "rid": "ri.SignInChallenge",
         "status": "ACTIVE",
-        "titleProperty": "challengeId"
+        "titleProperty": "entityId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAuthGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiAuthGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-auth-to-repository-anchor.BrowserSession",
+          "objectTypeApiName": "BrowserSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiAuthDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiAuthDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-auth-to-canonical-parent.BrowserSession",
+          "objectTypeApiName": "BrowserSession",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
       },
       "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiAuth",
-    "description": "Passkey sign-in, session lifecycle, and native-app OAuth PKCE authorization for the itonami app plane, modeled as a Cloudflare Worker ontology with Durable Object-backed state.",
-    "displayName": "Itonami App Auth Ontology",
+    "description": "Passkey sign-in, browser session lifecycle, and native-app OAuth PKCE authorization for the itonami app plane.",
+    "displayName": "Itonami Auth Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-auth-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

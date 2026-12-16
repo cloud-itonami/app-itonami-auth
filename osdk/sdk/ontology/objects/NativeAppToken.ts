@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SignInChallenge } from './SignInChallenge.js';
+import type { BrowserSession } from './BrowserSession.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,30 +17,33 @@ import type {
 
 export namespace NativeAppToken {
   export type PropertyKeys =
-    | 'audience'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
     | 'expiresAt'
     | 'governanceStatus'
     | 'issuedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'resourceUri'
     | 'revoked'
-    | 'tokenId'
+    | 'tokenValue'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly tokenChallenges: SignInChallenge.ObjectSet;
+    readonly sessions: BrowserSession.ObjectSet;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Audience'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly audience: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -53,6 +56,12 @@ export namespace NativeAppToken {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'EntityId'
+     */
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -80,6 +89,18 @@ export namespace NativeAppToken {
     /**
      *   property status: active
      *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ResourceUri'
      */
     readonly resourceUri: $PropType['string'] | undefined;
@@ -92,9 +113,9 @@ export namespace NativeAppToken {
     /**
      *   property status: active
      *
-     *   display name: 'TokenId'
+     *   display name: 'TokenValue'
      */
-    readonly tokenId: $PropType['string'];
+    readonly tokenValue: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -128,16 +149,16 @@ export interface NativeAppToken extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'NativeAppToken';
-  primaryKeyApiName: 'tokenId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: NativeAppToken.ObjectSet;
     props: NativeAppToken.Props;
     linksType: NativeAppToken.Links;
     strictProps: NativeAppToken.StrictProps;
-    requiredProps: 'tokenId';
+    requiredProps: 'entityId';
     apiName: 'NativeAppToken';
-    description: 'A short-lived OAuth 2.0 token issued to a native app via Authorization Code + PKCE exchange, bound to a single RFC 8707 resource.';
+    description: 'An RFC 8707 resource-bound token issued via Authorization Code + PKCE exchange, valid for five minutes.';
     displayName: 'Native App Token';
     icon: {
       type: 'blueprint';
@@ -146,24 +167,24 @@ export interface NativeAppToken extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      tokenChallenges: $ObjectMetadata.Link<SignInChallenge, true>;
+      sessions: $ObjectMetadata.Link<BrowserSession, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'tokenId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Audience'
+       *   display name: 'CanonicalTargetId'
        */
-      audience: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -176,6 +197,12 @@ export interface NativeAppToken extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'EntityId'
+       */
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -203,6 +230,18 @@ export interface NativeAppToken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ResourceUri'
        */
       resourceUri: $PropertyDef<'string', 'nullable', 'single'>;
@@ -215,9 +254,9 @@ export interface NativeAppToken extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'TokenId'
+       *   display name: 'TokenValue'
        */
-      tokenId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      tokenValue: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -233,7 +272,7 @@ export interface NativeAppToken extends $ObjectTypeDefinition {
     };
     rid: 'ri.NativeAppToken';
     status: 'ACTIVE';
-    titleProperty: 'tokenId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -243,7 +282,7 @@ export const NativeAppToken = {
   type: 'object',
   apiName: 'NativeAppToken',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'tokenId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.NativeAppToken',

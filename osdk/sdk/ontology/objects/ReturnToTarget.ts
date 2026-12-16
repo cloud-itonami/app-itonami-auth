@@ -17,23 +17,31 @@ import type {
 
 export namespace ReturnToTarget {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
+    | 'entityId'
     | 'executionMode'
-    | 'expiresAt'
     | 'governanceStatus'
-    | 'sessionId'
-    | 'targetId'
+    | 'isValid'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetUrl'
     | 'updatedAt'
-    | 'url'
-    | 'used'
+    | 'validatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sessionRecord: $SingleLinkAccessor<BrowserSession>;
+    readonly session: $SingleLinkAccessor<BrowserSession>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -49,15 +57,15 @@ export namespace ReturnToTarget {
     /**
      *   property status: active
      *
-     *   display name: 'ExecutionMode'
+     *   display name: 'EntityId'
      */
-    readonly executionMode: $PropType['string'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'ExpiresAt'
+     *   display name: 'ExecutionMode'
      */
-    readonly expiresAt: $PropType['timestamp'] | undefined;
+    readonly executionMode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,15 +75,27 @@ export namespace ReturnToTarget {
     /**
      *   property status: active
      *
-     *   display name: 'SessionId'
+     *   display name: 'IsValid'
      */
-    readonly sessionId: $PropType['string'] | undefined;
+    readonly isValid: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TargetId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly targetId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetUrl'
+     */
+    readonly targetUrl: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -85,15 +105,9 @@ export namespace ReturnToTarget {
     /**
      *   property status: active
      *
-     *   display name: 'Url'
+     *   display name: 'ValidatedAt'
      */
-    readonly url: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Used'
-     */
-    readonly used: $PropType['boolean'] | undefined;
+    readonly validatedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -121,16 +135,16 @@ export interface ReturnToTarget extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'ReturnToTarget';
-  primaryKeyApiName: 'targetId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: ReturnToTarget.ObjectSet;
     props: ReturnToTarget.Props;
     linksType: ReturnToTarget.Links;
     strictProps: ReturnToTarget.StrictProps;
-    requiredProps: 'targetId';
+    requiredProps: 'entityId';
     apiName: 'ReturnToTarget';
-    description: 'A validated return-to URL target for post-authentication redirect, stored as a Kotoba S-form block.';
+    description: 'A validated redirect target for post-authentication flow, used by the return-to module.';
     displayName: 'Return-To Target';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface ReturnToTarget extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sessionRecord: $ObjectMetadata.Link<BrowserSession, false>;
+      session: $ObjectMetadata.Link<BrowserSession, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'targetId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,15 +186,15 @@ export interface ReturnToTarget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExecutionMode'
+       *   display name: 'EntityId'
        */
-      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ExpiresAt'
+       *   display name: 'ExecutionMode'
        */
-      expiresAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      executionMode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,15 +204,27 @@ export interface ReturnToTarget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'SessionId'
+       *   display name: 'IsValid'
        */
-      sessionId: $PropertyDef<'string', 'nullable', 'single'>;
+      isValid: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TargetId'
+       *   display name: 'OntologyVerificationState'
        */
-      targetId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetUrl'
+       */
+      targetUrl: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -202,15 +234,9 @@ export interface ReturnToTarget extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Url'
+       *   display name: 'ValidatedAt'
        */
-      url: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Used'
-       */
-      used: $PropertyDef<'boolean', 'nullable', 'single'>;
+      validatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +246,7 @@ export interface ReturnToTarget extends $ObjectTypeDefinition {
     };
     rid: 'ri.ReturnToTarget';
     status: 'ACTIVE';
-    titleProperty: 'targetId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +256,7 @@ export const ReturnToTarget = {
   type: 'object',
   apiName: 'ReturnToTarget',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'targetId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.ReturnToTarget',

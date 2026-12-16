@@ -17,23 +17,44 @@ import type {
 
 export namespace RecoveryRequest {
   export type PropertyKeys =
+    | 'approved'
+    | 'canonicalTargetId'
+    | 'cooldownUntil'
     | 'createdAt'
     | 'egressPermitted'
-    | 'eligibleAt'
+    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'identityRef'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'requestedAt'
-    | 'requestId'
     | 'status'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly recoveryCredentials: PasskeyCredential.ObjectSet;
+    readonly credentials: PasskeyCredential.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'Approved'
+     */
+    readonly approved: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CooldownUntil'
+     */
+    readonly cooldownUntil: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
@@ -49,9 +70,9 @@ export namespace RecoveryRequest {
     /**
      *   property status: active
      *
-     *   display name: 'EligibleAt'
+     *   display name: 'EntityId'
      */
-    readonly eligibleAt: $PropType['timestamp'] | undefined;
+    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -67,21 +88,21 @@ export namespace RecoveryRequest {
     /**
      *   property status: active
      *
-     *   display name: 'IdentityRef'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly identityRef: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'RequestedAt'
      */
     readonly requestedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'RequestId'
-     */
-    readonly requestId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -121,16 +142,16 @@ export interface RecoveryRequest extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
   apiName: 'RecoveryRequest';
-  primaryKeyApiName: 'requestId';
+  primaryKeyApiName: 'entityId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
     objectSet: RecoveryRequest.ObjectSet;
     props: RecoveryRequest.Props;
     linksType: RecoveryRequest.Links;
     strictProps: RecoveryRequest.StrictProps;
-    requiredProps: 'requestId';
+    requiredProps: 'entityId';
     apiName: 'RecoveryRequest';
-    description: 'A delayed account recovery request per ADR-0001, which defers passkey recovery until a cooling-off period elapses.';
+    description: 'A delayed-recovery request initiated when a user cannot authenticate via passkey, subject to ADR-0001 cooldown.';
     displayName: 'Recovery Request';
     icon: {
       type: 'blueprint';
@@ -139,18 +160,36 @@ export interface RecoveryRequest extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      recoveryCredentials: $ObjectMetadata.Link<PasskeyCredential, true>;
+      credentials: $ObjectMetadata.Link<PasskeyCredential, true>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'requestId';
+    primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'Approved'
+       */
+      approved: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CooldownUntil'
+       */
+      cooldownUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -166,9 +205,9 @@ export interface RecoveryRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EligibleAt'
+       *   display name: 'EntityId'
        */
-      eligibleAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,21 +223,21 @@ export interface RecoveryRequest extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IdentityRef'
+       *   display name: 'OntologyVerificationState'
        */
-      identityRef: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'RequestedAt'
        */
       requestedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'RequestId'
-       */
-      requestId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -220,7 +259,7 @@ export interface RecoveryRequest extends $ObjectTypeDefinition {
     };
     rid: 'ri.RecoveryRequest';
     status: 'ACTIVE';
-    titleProperty: 'requestId';
+    titleProperty: 'entityId';
     type: 'object';
     visibility: undefined;
   };
@@ -230,7 +269,7 @@ export const RecoveryRequest = {
   type: 'object',
   apiName: 'RecoveryRequest',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'requestId',
+  primaryKeyApiName: 'entityId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
     rid: 'ri.RecoveryRequest',
